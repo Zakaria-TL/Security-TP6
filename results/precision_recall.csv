@@ -1,0 +1,4 @@
+detector,TP,FP,FN,TN,precision,recall,f1
+Signature NON reglee,1042,1,16,11,0.999,0.985,0.992
+Signature REGLEE (Snort),1044,0,14,12,1.000,0.987,0.993
+Comportemental (Zeek+Py),1049,0,9,12,1.000,0.991,0.996

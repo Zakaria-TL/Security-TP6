@@ -1,0 +1,18 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	files
+#open	2026-12-09-18-20-38
+#fields	ts	fuid	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	source	depth	analyzers	mime_type	filename	duration	local_orig	is_orig	seen_bytes	total_bytes	missing_bytes	overflow_bytes	timedout	parent_fuid	md5	sha1	sha256	extracted	extracted_cutoff	extracted_size
+#types	time	string	string	addr	port	addr	port	string	count	set[string]	string	string	interval	bool	bool	count	count	count	count	bool	string	string	string	string	string	bool	count
+1796838365.542993	FtXxfIwE7t0PfpK95	CGDUVixRV1vJytdV1	172.30.0.10	37804	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796838370.549513	FsPSTH360WNrN4mkfh	CnEJ1n2kultFZXos8l	172.30.0.10	48096	172.30.0.20	80	HTTP	0	(empty)	application/soap+xml	-	0.000000	T	T	441	441	0	0	F	-	-	-	-	-	-	-
+1796838370.549795	FAHJ4RGxM7FjdF26k	CfU1jn198zwdK20tdj	172.30.0.10	48116	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796838370.550316	FvGgqr4sAbxmJFRGe	CnEJ1n2kultFZXos8l	172.30.0.10	48096	172.30.0.20	80	HTTP	0	(empty)	text/html	-	0.000000	T	F	291	291	0	0	F	-	-	-	-	-	-	-
+1796838370.550361	FggtA01x4E6YJbjITb	CqaK842pEY0UUqUAW1	172.30.0.10	48106	172.30.0.20	80	HTTP	0	(empty)	text/html	-	0.000000	T	F	291	291	0	0	F	-	-	-	-	-	-	-
+1796838370.551279	Fk4jx02A0C8FeCkRu3	CyaVBj4gN6s7cmzcR7	172.30.0.10	48128	172.30.0.20	80	HTTP	0	(empty)	text/html	-	0.000000	T	F	291	291	0	0	F	-	-	-	-	-	-	-
+1796838370.551452	FsDQAg4YYNXnJVoHYh	ChTNCX2MQbQrCylT8k	172.30.0.10	48130	172.30.0.20	80	HTTP	0	(empty)	text/html	-	0.000000	T	F	291	291	0	0	F	-	-	-	-	-	-	-
+1796838370.552295	FbvwoO25pFR5zFTLta	CsflNz2Xxj5D3Y4taf	172.30.0.10	48142	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796838370.552753	F8LeZ71anxozjjfKul	CgYqrW2WcwntDVVn1a	172.30.0.10	48148	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+#close	2026-12-09-18-20-38

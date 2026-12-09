@@ -1,0 +1,70 @@
+# =============================================================================
+# TP6 - Mini-labo de détection d'intrusion en conteneurs Docker
+# -----------------------------------------------------------------------------
+#   tp6net : réseau bridge ISOLÉ (internal: true -> pas d'accès Internet)
+#   victim   172.30.0.20  : SSH + HTTP + SMB
+#   attacker 172.30.0.10  : Nmap + Hydra + smbclient
+#   monitor               : partage l'espace réseau de la victime (voit tout
+#                           son trafic) + Zeek + Suricata + tcpdump
+#
+#   msf (optionnel, profil "full") : Metasploit Framework
+# =============================================================================
+name: tp6-ids-lab
+
+networks:
+  tp6net:
+    driver: bridge
+    internal: true            # labo ISOLÉ : aucune sortie Internet
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+services:
+
+  victim:
+    build: ./victim
+    container_name: tp6-victim
+    hostname: victim
+    networks:
+      tp6net:
+        ipv4_address: 172.30.0.20
+    cap_add: [NET_ADMIN]
+
+  attacker:
+    build: ./attacker
+    container_name: tp6-attacker
+    hostname: attacker
+    depends_on: [victim]
+    networks:
+      tp6net:
+        ipv4_address: 172.30.0.10
+    cap_add: [NET_ADMIN, NET_RAW]     # Nmap SYN scan a besoin de RAW sockets
+    volumes:
+      - ..:/work                       # racine du projet : scripts, rules, wordlists
+    working_dir: /work
+
+  monitor:
+    build: ./monitor
+    container_name: tp6-monitor
+    depends_on: [victim]
+    # Partage la pile réseau de la victime -> capture TOUT son trafic (SPAN-like)
+    network_mode: "service:victim"
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ..:/work
+      - ./capture:/capture
+    working_dir: /work
+
+  # --- Metasploit (optionnel) :  docker compose --profile full up -d msf ------
+  msf:
+    image: metasploitframework/metasploit-framework:latest
+    container_name: tp6-msf
+    profiles: ["full"]
+    depends_on: [victim]
+    networks:
+      tp6net:
+        ipv4_address: 172.30.0.11
+    volumes:
+      - ..:/work
+    working_dir: /work
+    entrypoint: ["sleep", "infinity"]

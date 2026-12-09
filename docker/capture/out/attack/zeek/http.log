@@ -1,0 +1,18 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	http
+#open	2026-12-09-18-20-38
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	trans_depth	method	host	uri	referrer	version	user_agent	origin	request_body_len	response_body_len	status_code	status_msg	info_code	info_msg	tags	username	password	proxied	orig_fuids	orig_filenames	orig_mime_types	resp_fuids	resp_filenames	resp_mime_types
+#types	time	string	addr	port	addr	port	count	string	string	string	string	string	string	string	count	count	count	string	count	string	set[enum]	string	string	set[string]	vector[string]	vector[string]	vector[string]	vector[string]	vector[string]	vector[string]
+1796838365.542195	CGDUVixRV1vJytdV1	172.30.0.10	37804	172.30.0.20	80	1	GET	-	/	-	1.1	-	-	0	55	200	OK	-	-	(empty)	-	-	-	-	-	-	FtXxfIwE7t0PfpK95	-	text/plain
+1796838370.549625	CfU1jn198zwdK20tdj	172.30.0.10	48116	172.30.0.20	80	1	GET	-	/	-	1.1	-	-	0	55	200	OK	-	-	(empty)	-	-	-	-	-	-	FAHJ4RGxM7FjdF26k	-	text/plain
+1796838370.549513	CnEJ1n2kultFZXos8l	172.30.0.10	48096	172.30.0.20	80	1	POST	tp6-victim.tp6-ids-lab_tp6net	/sdk	-	1.1	Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)	-	441	291	404	Not Found	-	-	(empty)	-	-	-	FsPSTH360WNrN4mkfh	-	application/soap+xml	FvGgqr4sAbxmJFRGe	-	text/html
+1796838370.549604	CqaK842pEY0UUqUAW1	172.30.0.10	48106	172.30.0.20	80	1	GET	tp6-victim.tp6-ids-lab_tp6net	/nmaplowercheck1796838370	-	1.1	Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)	-	0	291	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FggtA01x4E6YJbjITb	-	text/html
+1796838370.551095	CyaVBj4gN6s7cmzcR7	172.30.0.10	48128	172.30.0.20	80	1	GET	tp6-victim.tp6-ids-lab_tp6net	/evox/about	-	1.1	Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)	-	0	291	404	Not Found	-	-	(empty)	-	-	-	-	-	-	Fk4jx02A0C8FeCkRu3	-	text/html
+1796838370.551217	ChTNCX2MQbQrCylT8k	172.30.0.10	48130	172.30.0.20	80	1	GET	tp6-victim.tp6-ids-lab_tp6net	/HNAP1	-	1.1	Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)	-	0	291	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FsDQAg4YYNXnJVoHYh	-	text/html
+1796838370.552117	CsflNz2Xxj5D3Y4taf	172.30.0.10	48142	172.30.0.20	80	1	GET	-	/	-	1.1	-	-	0	55	200	OK	-	-	(empty)	-	-	-	-	-	-	FbvwoO25pFR5zFTLta	-	text/plain
+1796838370.552578	CgYqrW2WcwntDVVn1a	172.30.0.10	48148	172.30.0.20	80	1	GET	tp6-victim.tp6-ids-lab_tp6net	/	-	1.1	-	-	0	55	200	OK	-	-	(empty)	-	-	-	-	-	-	F8LeZ71anxozjjfKul	-	text/plain
+1796838365.542554	Cx9LVg3lxUXB98mm3i	172.30.0.10	58350	172.30.0.20	139	1	GET	-	/	-	-	-	-	0	0	-	-	-	-	(empty)	-	-	-	-	-	-	-	-	-
+#close	2026-12-09-18-20-38

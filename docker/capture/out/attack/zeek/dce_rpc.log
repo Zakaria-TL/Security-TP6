@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	dce_rpc
+#open	2026-12-09-18-20-38
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	rtt	named_pipe	endpoint	operation
+#types	time	string	addr	port	addr	port	interval	string	string	string
+1796839534.941520	CVCyuM3XhsKF6VYoj	172.30.0.10	46168	172.30.0.20	445	0.000680	\\pipe\\srvsvc	srvsvc	NetrShareEnum
+#close	2026-12-09-18-20-38

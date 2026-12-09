@@ -1,0 +1,21 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-12-09-19-10-35
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents	ip_proto
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]	count
+1796837792.944893	CCRLRK2D1HtRd6WMhb	172.30.0.10	45764	172.30.0.20	80	tcp	http	0.001520	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.952355	Ci9UUm2asJ4fjUDH75	172.30.0.10	45776	172.30.0.20	80	tcp	http	0.000540	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.959158	CcppIt2Y28qqNE3fZg	172.30.0.10	45788	172.30.0.20	80	tcp	http	0.000486	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.965260	CPH3AS24DUkBEMmQ8	172.30.0.10	45796	172.30.0.20	80	tcp	http	0.000461	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.971128	CMkf524LR4MFlgkUs3	172.30.0.10	45798	172.30.0.20	80	tcp	http	0.000665	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.976862	CCAyVj17sA5fS4Csr3	172.30.0.10	45804	172.30.0.20	80	tcp	http	0.000517	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.982494	CypYOUqamLlfOpw1h	172.30.0.10	45820	172.30.0.20	80	tcp	http	0.000415	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.987950	C5hRYz4iKy9Lqz4juc	172.30.0.10	45830	172.30.0.20	80	tcp	http	0.000471	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.993795	Cchkvs1nywQgiCNuv3	172.30.0.10	45836	172.30.0.20	80	tcp	http	0.000513	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837792.999383	CVdIoE39rW23H0HbS1	172.30.0.10	45848	172.30.0.20	80	tcp	http	0.000553	75	282	SF	T	T	0	ShADadFf	6	395	4	498	-	6
+1796837802.109474	CEKPfn3mUE6ZYiRkq8	172.30.0.10	44410	172.30.0.20	22	tcp	ssh	0.286708	3345	3862	SF	T	T	0	ShADadFf	21	4445	18	4806	-	6
+1796837793.003446	CVIjS54UmCi1j7uxu6	172.30.0.10	8	172.30.0.20	0	icmp	-	9.084741	560	560	OTH	T	T	0	-	10	840	10	840	-	1
+#close	2026-12-09-19-10-35

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP6 — تحليل الاختراقات (كشف التسلل)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">TP6 · INTRUSION ANALYSIS</div>
+  <h1>تحليل الاختراقات: كشف التسلل بالتوقيعات والسلوك</h1>
+  <p>توليد حركة هجوم حقيقية في مختبر معزول، ثم كشفها بأدوات قائمة على
+     <b>التوقيعات</b> (Snort/Suricata) و<b>السلوك</b> (Zeek + سكربت شذوذ)، مع
+     ضبط القواعد وحساب الدقة والاستدعاء ومقارنة النهجين — ومكافأة تعلّم آلي.</p>
+</header>
+
+<nav><div class="wrap" id="navbar">
+  <button data-go="overview" class="active">نظرة عامة</button>
+  <button data-go="lab">المختبر</button>
+  <button data-go="sequence">تسلسل التنفيذ</button>
+  <button data-go="steps">الخطوات والأوامر</button>
+  <button data-go="results">النتائج</button>
+  <button data-go="compare">المقارنة</button>
+  <button data-go="run">كيف تشغّل</button>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <h2><span class="n">00</span> نظرة عامة</h2>
+  <p class="lead">الهدف: اكتشاف ثلاث هجمات (مسح منافذ، تخمين كلمة مرور SSH،
+     محاولة استغلال) داخل حركة شبكة، ومقارنة قدرة كل نهج على كشفها.</p>
+  <div class="grid cols-3">
+    <div class="card"><h3>🧬 كشف بالتوقيعات</h3>
+      <p>Snort 3 / Suricata: قواعد تبحث عن أنماط معروفة (محتوى، عتبات).
+         دقيقة للمعروف، عمياء أمام المجهول.</p></div>
+    <div class="card"><h3>📈 كشف سلوكي</h3>
+      <p>Zeek يسجّل كل اتصال (conn.log)؛ سكربت Python يرصد الشذوذ
+         (اتصالات/منافذ/SSH لكل دقيقة) — بديل مبسّط لـ Darktrace.</p></div>
+    <div class="card"><h3>🤖 تعلّم آلي (مكافأة)</h3>
+      <p>Isolation Forest (غير موجّه) و Random Forest (موجّه) على سجلات Zeek،
+         ومقارنة معدّل الكشف بالنهجين.</p></div>
+  </div>
+  <div class="note">💡 الأدوات المولّدة للهجمات (Nmap, Hydra, Metasploit)
+     مُعاد استخدامها من TP5، على نفس الشبكة المعزولة.</div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section id="lab">
+  <h2><span class="n">·</span> إعداد المختبر</h2>
+  <p class="lead">شبكة معزولة واحدة <code>192.168.56.0/24</code> — ثلاث أجهزة
+     افتراضية + مراقبة في الوضع المختلط (promiscuous) أو منفذ SPAN.</p>
+  <div class="grid cols-3">
+    <div class="card lab"><span class="chip atk">ATTACKER</span>
+      <h3>جهاز المهاجم</h3><span class="ip">192.168.56.10</span>
+      <p>Kali — Nmap · Hydra · Metasploit</p></div>
+    <div class="card lab"><span class="chip vic">VICTIM</span>
+      <h3>الجهاز الضحية</h3><span class="ip">192.168.56.20</span>
+      <p>خدمات: SSH(22) · HTTP(80) · SMB(139/445)</p></div>
+    <div class="card lab"><span class="chip mon">MONITOR</span>
+      <h3>جهاز المراقبة</h3><span class="ip">promiscuous / SPAN</span>
+      <p>Wireshark · Snort/Suricata · Zeek</p></div>
+  </div>
+  <div class="note">🐳 <b>تنفيذ المختبر بـDocker</b> (بديل عن الأجهزة الافتراضية):
+     ثلاث حاويات على شبكة معزولة <code>172.30.0.0/24</code>. حاوية المراقبة
+     تشارك مجال شبكة الضحية (<code>network_mode: service:victim</code>) فترى
+     كل حركتها — مكافئ منفذ SPAN. شغّل كل شيء بأمر واحد:</div>
+  <div class="codewrap"><pre>cd docker
+bash run_lab.sh all   <span class="cmt"># build → baseline → هجمات → تحليل</span></pre></div>
+  <p style="color:var(--muted);font-size:.85rem">التفاصيل الكاملة والمخطط في
+     <code>docker/README.md</code>. المخرجات (pcap، سجلات Zeek، تنبيهات Suricata،
+     المقاييس) في <code>docker/capture/out/</code>.</p>
+</section>
+
+<!-- ============ SEQUENCE ============ -->
+<section id="sequence">
+  <h2><span class="n">·</span> تسلسل التنفيذ</h2>
+  <p class="lead">الترتيب الزمني لتشغيل الملفات من البداية حتى التقرير.</p>
+  <div class="flow">
+    <span class="f">① التقاط الأساس<br><small>01_capture_baseline.sh</small></span>
+    <span class="arr">←</span>
+    <span class="f">② توليد الهجمات<br><small>02 + 03_capture_attack.sh</small></span>
+    <span class="arr">←</span>
+    <span class="f">③ توقيعات<br><small>snort / suricata</small></span>
+    <span class="arr">←</span>
+    <span class="f">④ سلوك<br><small>zeek + 04_anomaly_detector.py</small></span>
+    <span class="arr">←</span>
+    <span class="f">⑤ ضبط + قياس<br><small>06_compute_precision_recall.py</small></span>
+    <span class="arr">←</span>
+    <span class="f">⑥ مقارنة + ML<br><small>comparison.md · 05_ml_classifier.py</small></span>
+  </div>
+  <div class="note warn">لإعادة الإنتاج بدون أجهزة افتراضية: شغّل أولاً
+     <code>00_generate_sample_logs.py</code> لتوليد <code>conn.log</code> واقعي
+     مع وسم الحقيقة الأرضية، ثم الخطوات ④⑤⑥.</div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section id="steps">
+  <h2><span class="n">·</span> الخطوات والأوامر</h2>
+  <p class="lead">اضغط كل خطوة لعرض الشرح والأوامر (زر «نسخ» لكل أمر).</p>
+  <div class="steps" id="stepsBox">
+
+    <div class="step" data-n="1">
+      <div class="st-head"><h3>التقاط حركة الأساس (15–20 دقيقة)</h3>
+        <span class="tool">Wireshark · Zeek</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>التقط حركة <b>طبيعية</b> (تصفّح، بعض pings، جلسة SSH) ولاحظ شكل
+           <code>conn.log</code> الطبيعي — هذا هو خط الأساس للمقارنة والضبط.</p>
+        <div class="codewrap"><pre><span class="cmt"># على جهاز المراقبة</span>
+IFACE=eth0 DURATION=900 bash scripts/<span class="tok">01_capture_baseline.sh</span>
+<span class="cmt"># فحص سريع لاتصال طبيعي</span>
+zeek-cut id.orig_h id.resp_h id.resp_p service duration &lt; baseline/zeek/conn.log | head</pre></div>
+      </div>
+    </div>
+
+    <div class="step" data-n="2">
+      <div class="st-head"><h3>توليد الهجمات ضد الضحية</h3>
+        <span class="tool">Nmap · Hydra · Metasploit</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>ابدأ الالتقاط على المراقبة، ثم أطلق الهجمات الثلاث من المهاجم.</p>
+        <div class="codewrap"><pre><span class="cmt"># المراقبة: التقاط حركة الهجوم</span>
+bash scripts/<span class="tok">03_capture_attack.sh</span>
+
+<span class="cmt"># المهاجم: مسح منافذ + تخمين SSH + استغلال</span>
+nmap -sS -sV -T4 -p 1-1024 192.168.56.20 -oN results/nmap_scan.txt
+hydra -L wordlists/users.txt -P wordlists/passwords.txt ssh://192.168.56.20
+VICTIM=192.168.56.20 bash scripts/<span class="tok">02_generate_attacks.sh</span></pre></div>
+      </div>
+    </div>
+
+    <div class="step" data-n="3">
+      <div class="st-head"><h3>الكشف بالتوقيعات</h3>
+        <span class="tool">Snort 3 / Suricata</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>فعّل قواعد مسح المنافذ وتخمين SSH، وأظهر إطلاق التنبيهات على الحركة
+           الملتقطة. القواعد في <code>rules/local.rules</code>.</p>
+        <div class="codewrap"><pre><span class="cmt"># Snort 3 على ملف pcap</span>
+snort -c snort.lua -R rules/local.rules -r attack/attack.pcap -A alert_fast -l results
+<span class="cmt"># أو Suricata</span>
+suricata -r attack/attack.pcap -S rules/suricata.rules -l results
+cat results/fast.log</pre></div>
+        <div class="note">مثال قاعدة مسح المنافذ:
+           <code>detection_filter: track by_src, count 30, seconds 5;</code></div>
+      </div>
+    </div>
+
+    <div class="step" data-n="4">
+      <div class="st-head"><h3>الكشف السلوكي</h3>
+        <span class="tool">Zeek · Python</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>شغّل Zeek على نفس الحركة وافحص <code>conn.log</code> و
+           <code>notice.log</code> و<code>weird.log</code>؛ ثم سكربت يرصد
+           المضيفين ذوي عدد اتصالات/محاولات دخول فاشلة شاذ لكل دقيقة.</p>
+        <div class="codewrap"><pre><span class="cmt"># توليد سجلات Zeek من pcap</span>
+zeek -r attack/attack.pcap
+<span class="cmt"># الكاشف السلوكي (عتبات مُعايَرة على الأساس)</span>
+python scripts/<span class="tok">04_anomaly_detector.py</span> sample-data/conn.log \
+       --conn-th 300 --ssh-th 15 --port-th 50 --out results/behavioral_flagged.csv</pre></div>
+      </div>
+    </div>
+
+    <div class="step" data-n="5">
+      <div class="st-head"><h3>ضبط القواعد وقياس الأداء</h3>
+        <span class="tool">precision / recall</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>قلّل الإيجابيات الكاذبة من حركة الأساس مع الحفاظ على الكشف الصحيح،
+           واحسب الدقة والاستدعاء لكل كاشف.</p>
+        <div class="codewrap"><pre>python scripts/<span class="tok">06_compute_precision_recall.py</span> \
+       sample-data/conn.log sample-data/ground_truth.csv
+<span class="cmt"># النتيجة -> results/precision_recall.csv</span></pre></div>
+        <div class="note">الضبط يرفع الدقة من <b>0.998 → 1.000</b> بحذف الإيجابيات
+           الكاذبة الناتجة عن جلسات SSH الشرعية في الأساس.</div>
+      </div>
+    </div>
+
+    <div class="step" data-n="6">
+      <div class="st-head"><h3>مكافأة: تعلّم آلي</h3>
+        <span class="tool">scikit-learn</span><span class="arrow">▾</span></div>
+      <div class="st-body">
+        <p>تغذية سجلات Zeek إلى مصنّفين ومقارنة معدّل الكشف بالنهجين القاعديين.</p>
+        <div class="codewrap"><pre>pip install scikit-learn numpy
+python scripts/<span class="tok">05_ml_classifier.py</span> \
+       sample-data/conn.log sample-data/ground_truth.csv</pre></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results">
+  <h2><span class="n">·</span> النتائج</h2>
+  <p class="lead">قيم فعلية مُحتسبة على <code>conn.log</code> (8998 اتصالاً:
+     7812 طبيعي / 1186 هجوم).</p>
+  <div class="kpi">
+    <div class="k"><b>8998</b><span>اتصالات محلّلة</span></div>
+    <div class="k"><b>1186</b><span>اتصالات هجوم</span></div>
+    <div class="k"><b>3</b><span>أنواع هجمات</span></div>
+    <div class="k"><b>1.000</b><span>دقة التوقيعات المضبوطة</span></div>
+  </div>
+
+  <h3>الدقة / الاستدعاء لكل كاشف</h3>
+  <table id="prTable">
+    <thead><tr><th>الكاشف</th><th>TP</th><th>FP</th><th>FN</th>
+      <th>الدقة</th><th>الاستدعاء</th><th>F1</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="note bad">الكاشف السلوكي يفوّت 6 اتصالات استغلال Metasploit
+     (FN=6): حجمها صغير جداً فلا يظهر شذوذ في المعدّل — بينما التوقيع يلتقطها
+     عبر مطابقة المحتوى <code>content:"IPC$"</code>.</div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <h2><span class="n">·</span> المقارنة</h2>
+  <div class="grid cols-2">
+    <div class="card"><h3>🧬 ما تلتقطه التوقيعات وتفوّته السلوكيات</h3>
+      <ul><li>هجمات معروفة <b>منخفضة الحجم</b> (حزمة استغلال واحدة تكفي).</li>
+      <li>تحديد دقيق (اسم الـ CVE/الحمولة).</li>
+      <li>إيجابيات كاذبة منخفضة بعد الضبط.</li></ul></div>
+    <div class="card"><h3>📈 ما تلتقطه السلوكيات وتفوّته التوقيعات</h3>
+      <ul><li>مسح <b>بطيء</b> يتهرّب من عتبات القواعد.</li>
+      <li>هجمات <b>مجهولة / 0-day</b> بلا توقيع.</li>
+      <li>تسريب/قنوات C2 مشفّرة (نسبة البايتات، beaconing).</li></ul></div>
+  </div>
+  <h3>أين يضيف كاشف تعلّمي (نمط Darktrace) قيمة</h3>
+  <table>
+    <thead><tr><th>المعيار</th><th>توقيعات</th><th>سلوكي بسيط</th><th>تعلّم آلي</th></tr></thead>
+    <tbody>
+      <tr><td class="name">هجمات معروفة</td><td class="val-ok">ممتاز</td><td>متوسط</td><td>جيد</td></tr>
+      <tr><td class="name">مجهولة / 0-day</td><td class="val-bad">معدوم</td><td>جزئي</td><td class="val-ok">قوي</td></tr>
+      <tr><td class="name">إيجابيات كاذبة</td><td>منخفضة (بعد ضبط)</td><td>حسب العتبات</td><td class="val-ok">تكيّفية</td></tr>
+      <tr><td class="name">ضبط يدوي</td><td class="val-bad">ثقيل</td><td>متوسط</td><td class="val-ok">خفيف</td></tr>
+      <tr><td class="name">قابلية التفسير</td><td class="val-ok">ممتازة</td><td>جيدة</td><td class="val-bad">ضعيفة</td></tr>
+    </tbody>
+  </table>
+  <div class="note">النهجان <b>متكاملان</b> لا متنافسان. البنية الموصى بها =
+     <b>Security Onion</b>: Suricata (توقيعات) + Zeek (سلوك) + طبقة ML/SIEM
+     للربط والتحليل. التفاصيل الكاملة في <code>results/comparison.md</code>.</div>
+</section>
+
+<!-- ============ RUN ============ -->
+<section id="run">
+  <h2><span class="n">·</span> كيف تشغّل كل شيء</h2>
+  <p class="lead">إعادة إنتاج النتائج بالكامل (بدون أجهزة افتراضية):</p>
+  <div class="codewrap"><pre>python scripts/00_generate_sample_logs.py
+python scripts/04_anomaly_detector.py sample-data/conn.log --out results/behavioral_flagged.csv
+python scripts/06_compute_precision_recall.py sample-data/conn.log sample-data/ground_truth.csv
+pip install scikit-learn numpy
+python scripts/05_ml_classifier.py sample-data/conn.log sample-data/ground_truth.csv</pre></div>
+  <div class="note warn">⚠️ تحذير قانوني: Nmap و Hydra و Metasploit تُستخدم فقط
+     ضد أجهزتك في شبكة معزولة. أي استخدام ضد أنظمة الغير بلا إذن مكتوب غير قانوني.</div>
+</section>
+
+</div>
+
+<footer>
+  TP6 — Intrusion analysis · تم إنشاؤه كحزمة تسليم تعليمية ·
+  Snort/Suricata + Zeek + scikit-learn
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

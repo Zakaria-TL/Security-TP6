@@ -1,0 +1,19 @@
+[104 - Suricata-Main] 2026-12-09 19:10:35 Notice: suricata: This is Suricata version 7.0.10 RELEASE running in USER mode
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: cpu: CPUs/cores online: 6
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: suricata: Setting engine mode to IDS mode by default
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: exception-policy: master exception-policy set to: auto
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: logopenfile: fast output device (regular) initialized: fast.log
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: logopenfile: stats output device (regular) initialized: stats.log
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: detect: 1 rule files processed. 3 rules successfully loaded, 0 rules failed, 0
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: detect: 3 signatures processed. 0 are IP-only rules, 1 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: unix-manager: unix socket '/var/run/suricata-command.socket'
+[105 - RX#01] 2026-12-09 19:10:35 Info: pcap: Starting file run for /capture/baseline.pcap
+[104 - Suricata-Main] 2026-12-09 19:10:35 Notice: threads: Threads created -> RX: 1 W: 6 FM: 1 FR: 1   Engine started.
+[105 - RX#01] 2026-12-09 19:10:35 Info: pcap: pcap file /capture/baseline.pcap end of file reached (pcap err code 0)
+[104 - Suricata-Main] 2026-12-09 19:10:35 Notice: suricata: Signal Received.  Stopping engine.
+[104 - Suricata-Main] 2026-12-09 19:10:35 Info: suricata: time elapsed 0.045s
+[105 - RX#01] 2026-12-09 19:10:36 Warning: pcap: 1/1th of packets have an invalid checksum, consider setting pcap-file.checksum-checks variable to no or use '-k none' option on command line.
+[105 - RX#01] 2026-12-09 19:10:36 Notice: pcap: read 1 file, 161 packets, 22171 bytes
+[104 - Suricata-Main] 2026-12-09 19:10:36 Info: counters: Alerts: 0

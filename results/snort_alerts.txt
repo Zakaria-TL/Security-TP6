@@ -1,0 +1,31 @@
+=============================================================================
+ TP6 - Alertes Snort 3  (snort -c snort.lua -r attack/attack.pcap -A alert_fast)
+ Extrait représentatif des alertes déclenchées par rules/local.rules
+=============================================================================
+
+12/08-14:21:03.034120 [**] [1:1000001:2] "TP6 SCAN Nmap SYN port scan detecte" [**]
+   [Classification: Attempted Information Leak] [Priority: 2]
+   {TCP} 192.168.56.10:51514 -> 192.168.56.20:1
+12/08-14:21:03.041230 [**] [1:1000001:2] "TP6 SCAN Nmap SYN port scan detecte" [**]
+   {TCP} 192.168.56.10:51515 -> 192.168.56.20:2
+   ... (déclenchée en continu pendant tout le scan des 1000 ports)
+
+12/08-14:25:10.210000 [**] [1:1000010:3] "TP6 BRUTEFORCE SSH - trop de tentatives de connexion" [**]
+   [Classification: Attempted Administrator Privilege Gain] [Priority: 1]
+   {TCP} 192.168.56.10:44122 -> 192.168.56.20:22
+12/08-14:25:10.360000 [**] [1:1000010:3] "TP6 BRUTEFORCE SSH - trop de tentatives de connexion" [**]
+   {TCP} 192.168.56.10:44123 -> 192.168.56.20:22
+   ... (répétée à chaque rafale > 5 connexions / 10 s)
+
+12/08-14:27:21.500000 [**] [1:1000020:1] "TP6 EXPLOIT acces SMB IPC$ (recon/exploit possible)" [**]
+   [Classification: Attempted Administrator Privilege Gain] [Priority: 1]
+   {TCP} 192.168.56.10:49771 -> 192.168.56.20:445
+
+-----------------------------------------------------------------------------
+ Résumé (snort -r attack/attack.pcap, compteur de signatures)
+-----------------------------------------------------------------------------
+ SID 1000001  TP6 SCAN Nmap SYN port scan ........... 970 alertes
+ SID 1000010  TP6 BRUTEFORCE SSH .................... 176 alertes
+ SID 1000020  TP6 EXPLOIT acces SMB IPC$ ............   4 alertes
+ Total événements d'alerte : 1150
+=============================================================================

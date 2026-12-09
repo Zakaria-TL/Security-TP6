@@ -1,0 +1,19 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	files
+#open	2026-12-09-19-10-35
+#fields	ts	fuid	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	source	depth	analyzers	mime_type	filename	duration	local_orig	is_orig	seen_bytes	total_bytes	missing_bytes	overflow_bytes	timedout	parent_fuid	md5	sha1	sha256	extracted	extracted_cutoff	extracted_size
+#types	time	string	string	addr	port	addr	port	string	count	set[string]	string	string	interval	bool	bool	count	count	count	count	bool	string	string	string	string	string	bool	count
+1796837792.945934	FQHGt23gw5m9Jenr87	CCRLRK2D1HtRd6WMhb	172.30.0.10	45764	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.952653	FNZUAxTtlR8BhRGwf	Ci9UUm2asJ4fjUDH75	172.30.0.10	45776	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.959425	FdOHpmJUS81rjAgs	CcppIt2Y28qqNE3fZg	172.30.0.10	45788	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.965504	Fl8PqZ3DclNghxqeRb	CPH3AS24DUkBEMmQ8	172.30.0.10	45796	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.971530	FOQczutLiP0uMl9e5	CMkf524LR4MFlgkUs3	172.30.0.10	45798	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.977113	Ft0x8X2ycvUx9FojY6	CCAyVj17sA5fS4Csr3	172.30.0.10	45804	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.982701	Fj1xIr3s7k5VrpM7Mj	CypYOUqamLlfOpw1h	172.30.0.10	45820	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.988206	Fr55CDutDrf8lBGc6	C5hRYz4iKy9Lqz4juc	172.30.0.10	45830	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.994083	FjGvDa3ghIeD8VdKPg	Cchkvs1nywQgiCNuv3	172.30.0.10	45836	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+1796837792.999661	FnEaeW302HOaeufex4	CVdIoE39rW23H0HbS1	172.30.0.10	45848	172.30.0.20	80	HTTP	0	(empty)	text/plain	-	0.000000	T	F	55	55	0	0	F	-	-	-	-	-	-	-
+#close	2026-12-09-19-10-35

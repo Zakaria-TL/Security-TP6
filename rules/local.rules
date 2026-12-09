@@ -1,0 +1,60 @@
+# =============================================================================
+# TP6 - Règles Snort 3 (fichier local.rules)
+# -----------------------------------------------------------------------------
+# Chargé via snort.lua :  ips = { rules = 'rules/local.rules', ... }
+# Test hors-ligne :
+#   snort -c snort.lua -r attack/attack.pcap -A alert_fast -l ./results
+#
+# SID personnalisés >= 1000000 (plage réservée aux règles locales).
+# =============================================================================
+
+# --- 1) Détection de SCAN DE PORTS (Nmap SYN scan) ---------------------------
+# Beaucoup de SYN (flags:S sans ACK) vers des ports différents depuis une même IP.
+# detection_filter : déclenche si >30 SYN en 5 s depuis la même source.
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (
+    msg:"TP6 SCAN Nmap SYN port scan detecte";
+    flags:S;
+    detection_filter:track by_src, count 30, seconds 5;
+    classtype:attempted-recon;
+    sid:1000001; rev:2;
+)
+
+# Scan "furtif" NULL/FIN/XMAS (aucun flag ou combinaisons anormales)
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (
+    msg:"TP6 SCAN Nmap stealth (NULL/FIN/XMAS)";
+    flags:0;
+    detection_filter:track by_src, count 10, seconds 5;
+    classtype:attempted-recon;
+    sid:1000002; rev:1;
+)
+
+# --- 2) Détection BRUTE-FORCE SSH (Hydra) ------------------------------------
+# Plusieurs ouvertures de connexion vers le port 22 en rafale.
+# >= 5 nouvelles connexions SSH en 10 s depuis la même source = brute force.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (
+    msg:"TP6 BRUTEFORCE SSH - trop de tentatives de connexion";
+    flow:to_server;
+    flags:S;
+    detection_filter:track by_src, count 5, seconds 10;
+    classtype:attempted-admin;
+    sid:1000010; rev:3;
+)
+
+# --- 3) Tentative d'exploit (recon SMB / Metasploit) -------------------------
+# Accès au partage IPC$ souvent utilisé par les modules SMB de Metasploit.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 445 (
+    msg:"TP6 EXPLOIT acces SMB IPC$ (recon/exploit possible)";
+    flow:to_server,established;
+    content:"IPC$"; nocase;
+    classtype:attempted-admin;
+    sid:1000020; rev:1;
+)
+
+# Payload Metasploit "usermap_script" (exemple TP5 - Samba)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 139 (
+    msg:"TP6 EXPLOIT Samba usermap_script (Metasploit)";
+    flow:to_server,established;
+    content:"/="; content:"nohup"; nocase;
+    classtype:attempted-admin;
+    sid:1000021; rev:1;
+)

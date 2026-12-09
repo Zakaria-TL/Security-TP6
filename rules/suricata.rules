@@ -1,0 +1,31 @@
+# =============================================================================
+# TP6 - Règles Suricata (équivalent, alternative à Snort 3)
+# -----------------------------------------------------------------------------
+# Test hors-ligne :
+#   suricata -r attack/attack.pcap -S rules/suricata.rules -l ./results
+#   -> alertes dans ./results/fast.log  et  ./results/eve.json
+# =============================================================================
+
+# 1) Scan de ports Nmap (threshold intégré dans la règle)
+alert tcp $EXTERNAL_NET any -> $HOME_NET any ( \
+    msg:"TP6 SCAN Nmap SYN port scan"; \
+    flags:S; flow:to_server; \
+    threshold:type threshold, track by_src, count 30, seconds 5; \
+    classtype:attempted-recon; sid:2000001; rev:2; )
+
+# 2) Brute-force SSH
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 ( \
+    msg:"TP6 BRUTEFORCE SSH tentatives multiples"; \
+    flow:to_server; flags:S; \
+    threshold:type threshold, track by_src, count 5, seconds 10; \
+    classtype:attempted-admin; sid:2000010; rev:3; )
+
+# 3) Exploit SMB (recon IPC$)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 445 ( \
+    msg:"TP6 EXPLOIT acces SMB IPC$"; \
+    flow:to_server,established; \
+    content:"IPC$"; nocase; \
+    classtype:attempted-admin; sid:2000020; rev:1; )
+
+# Suricata détecte aussi nativement via son protocole SSH :
+# alert ssh any any -> $HOME_NET 22 (msg:"SSH login"; ssh.software; sid:2000011; rev:1;)

@@ -1,0 +1,19 @@
+[60 - Suricata-Main] 2026-12-09 18:20:38 Notice: suricata: This is Suricata version 7.0.10 RELEASE running in USER mode
+[60 - Suricata-Main] 2026-12-09 18:20:38 Info: cpu: CPUs/cores online: 6
+[60 - Suricata-Main] 2026-12-09 18:20:38 Info: suricata: Setting engine mode to IDS mode by default
+[60 - Suricata-Main] 2026-12-09 18:20:38 Info: exception-policy: master exception-policy set to: auto
+[60 - Suricata-Main] 2026-12-09 18:20:38 Info: logopenfile: fast output device (regular) initialized: fast.log
+[60 - Suricata-Main] 2026-12-09 18:20:38 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: logopenfile: stats output device (regular) initialized: stats.log
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: detect: 1 rule files processed. 3 rules successfully loaded, 0 rules failed, 0
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: detect: 3 signatures processed. 0 are IP-only rules, 1 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: unix-manager: unix socket '/var/run/suricata-command.socket'
+[61 - RX#01] 2026-12-09 18:20:39 Info: pcap: Starting file run for /capture/attack.pcap
+[60 - Suricata-Main] 2026-12-09 18:20:39 Notice: threads: Threads created -> RX: 1 W: 6 FM: 1 FR: 1   Engine started.
+[61 - RX#01] 2026-12-09 18:20:39 Info: checksum: Less than 1/10th of packets have an invalid checksum, assuming checksum offloading is NOT used (4/1000)
+[61 - RX#01] 2026-12-09 18:20:39 Info: pcap: pcap file /capture/attack.pcap end of file reached (pcap err code 0)
+[60 - Suricata-Main] 2026-12-09 18:20:39 Notice: suricata: Signal Received.  Stopping engine.
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: suricata: time elapsed 0.073s
+[61 - RX#01] 2026-12-09 18:20:39 Notice: pcap: read 1 file, 2762 packets, 236332 bytes
+[60 - Suricata-Main] 2026-12-09 18:20:39 Info: counters: Alerts: 38
